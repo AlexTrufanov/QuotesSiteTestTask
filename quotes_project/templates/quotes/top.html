@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h2>Топ-10 самых популярных цитат</h2>
+    <ol>
+        {% for quote in quotes %}
+        <li>
+            "{{ quote.text|truncatewords:15 }}" — <em>{{ quote.source }}</em>
+            <br>
+            <small>Лайков: {{ quote.likes }}, Просмотров: {{ quote.views }}</small>
+        </li>
+    {% endfor %}
+    </ol>
+    <a href="{% url 'random_quote' %}">Назад</a>
+</body>
+</html>

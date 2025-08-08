@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Случайная цитата</title></head>
+<body>
+    <h1>Случайная цитата</h1>
+    {% if quote %}
+        <blockquote style="font-size: 1.5em; margin: 20px;">
+            "{{ quote.text }}"
+            <footer>— {{ quote.source }}</footer>
+        </blockquote>
+        <p><strong>Просмотров:</strong> {{ quote.views }}</p>
+        <p>
+            <a href="{% url 'like_quote' quote.id %}">👍 Лайк ({{ quote.likes }})</a> |
+            <a href="{% url 'dislike_quote' quote.id %}">👎 Дизлайк ({{ quote.dislikes }})</a>
+        </p>
+    {% else %}
+        <p>Нет цитат. <a href="{% url 'add_quote' %}">Добавьте первую!</a></p>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'add_quote' %}">Добавить цитату</a> |
+    <a href="{% url 'top_quotes' %}">Топ-10 цитат</a>
+</body>
+</html>
